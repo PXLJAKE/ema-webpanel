@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.7.3
+- Arm (EIN) and disarm (AUS) send immediately again, like on the real keypad. Function buttons still ask first.
+- Faster: new default refresh interval 500 ms (was 1000), new choice 0.25 s in ⚙ Settings, and the page now refreshes at the same pace as the add-on (it was fixed at 1.5 s). After a key press the next reads come after 150 ms. Existing installs keep their saved interval; pick 0.5 s or 0.25 s in ⚙ Settings or in the add-on options.
+- Desktop: the keypad scales with the window height, so the Revision button is no longer cut off at the bottom; on very low windows the page scrolls instead.
+
 ## 0.7.2
 - System dialog: the AES key and "Group for HA" moved into a collapsible "Advanced" section (opens by itself when a system already uses one). Both are optional; the guides now say that a separate HA group is not needed, only an extra safeguard.
 

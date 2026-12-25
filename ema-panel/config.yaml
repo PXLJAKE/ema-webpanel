@@ -1,5 +1,5 @@
 name: "Alarm Keypad (EMA)"
-version: "0.7.2"
+version: "0.7.3"
 slug: ema_panel
 description: "Modern web keypad for a compatible intrusion alarm panel. Local, no cloud. Unofficial."
 url: "https://github.com/PXLJAKE/ema-webpanel"
@@ -21,7 +21,7 @@ options:
   panel_port: 8016
   user_group: "1"
   control_enabled: false
-  poll_interval_ms: 1000
+  poll_interval_ms: 500
   mqtt_entities: false
   mqtt_buttons: false
   language: auto

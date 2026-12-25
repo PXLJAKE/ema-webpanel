@@ -17,14 +17,14 @@ configuration:
     name: Steuern erlauben
     description: >-
       Aus = nur ansehen, es werden keine Befehle gesendet (für den Anfang empfohlen). An = Tasten,
-      EIN, AUS und die Taster senden echte Befehle; bei EIN, AUS und Tastern fragt die App vorher
-      nach. Lässt sich auch in der App unter ⚙ Einstellungen umschalten. Eine Änderung hier gilt
+      EIN, AUS und die Taster senden echte Befehle; EIN und AUS gehen sofort raus wie am echten Bedienteil,
+      nur bei den Tastern fragt die App vorher nach. Lässt sich auch in der App unter ⚙ Einstellungen umschalten. Eine Änderung hier gilt
       nach dem Neustart des Add-ons.
   poll_interval_ms:
     name: Abfrage-Intervall (ms)
     description: >-
-      Wie oft der Zustand gelesen wird, solange eine Verbindung besteht. 1000 (einmal pro Sekunde)
-      passt gut. Auch in der App einstellbar. Eine Änderung hier gilt nach dem Neustart des Add-ons.
+      Wie oft der Zustand gelesen wird, solange eine Verbindung besteht. 500 (zweimal pro Sekunde)
+      passt gut, 250 ist das Minimum. Auch in der App einstellbar. Eine Änderung hier gilt nach dem Neustart des Add-ons.
   mqtt_entities:
     name: Entitäten in Home Assistant (MQTT)
     description: >-

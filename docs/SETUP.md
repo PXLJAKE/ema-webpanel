@@ -73,7 +73,7 @@ If you get an XML answer with `<Session_ID>`, the panel is reachable. With an AE
    | Panel port | `8016` |
    | User group | as in the original app, usually `1` |
    | Allow control | leave **off** |
-   | Refresh interval (ms) | `1000` |
+   | Refresh interval (ms) | `500` |
    | Home Assistant entities (MQTT) | off for now, see [section 7](#7-sensors-and-buttons-in-home-assistant-mqtt) |
    | Function buttons in Home Assistant | off |
    | Language | `auto` (follows Home Assistant), or a fixed `en` or `de` |
