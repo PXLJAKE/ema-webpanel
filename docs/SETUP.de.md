@@ -137,7 +137,7 @@ Reiter **Anlagen** (links unten am Handy, links in der Leiste am PC) → **＋ A
 | Adresse | IP oder Hostname, von außen z. B. `name.myfritz.net` |
 | Port | meist `8016` |
 | Gruppe | Benutzergruppe für das Bedienteil, wie in der Original-App |
-| AES-Schlüssel *(unter Erweitert)* | nur wenn die Anlage einen hat, sonst leer. Beim Bearbeiten: leer = gespeicherten behalten, `-` = Schlüssel löschen. Der Schlüssel wird nie an den Browser zurückgeschickt. |
+| AES-Schlüssel *(unter Erweitert)* | nur wenn die Anlage einen hat, sonst leer. Beim Bearbeiten wird der gespeicherte Schlüssel angezeigt, Feld leeren = löschen. In Docker nur, wenn ein Passwort gesetzt ist; ohne Passwort gilt: leer = behalten, `-` = löschen. |
 | Gruppe für HA *(unter Erweitert)* | optionale Zusatzsicherung: Benutzergruppe der Home-Assistant-Anbindung (Abschnitt 7). „wie oben“ = dieselbe Gruppe. |
 
 Dann die Anlage antippen und **Verbinden**. Oben steht **live** mit einem Countdown.

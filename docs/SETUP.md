@@ -131,7 +131,7 @@ the app is then a second layer. A VPN (WireGuard, Tailscale, router VPN) works t
 | Address | IP or host name, from outside e.g. `name.myfritz.net` |
 | Port | usually `8016` |
 | Group | user group for the keypad, as in the original app |
-| AES key *(under Advanced)* | only if the panel has one, otherwise leave empty. When editing: empty = keep the saved key, `-` = remove it. The key is never sent back to the browser. |
+| AES key *(under Advanced)* | only if the panel has one, otherwise leave empty. When editing, the saved key is shown; clear the field to remove it. In Docker it is only shown once a password is set; without one: empty = keep, `-` = remove. |
 | Group for HA *(under Advanced)* | optional extra safeguard: user group for the Home Assistant entities (section 7). "as above" = the same group. |
 
 Then tap the system and **Connect**. The header shows **live** with a countdown.

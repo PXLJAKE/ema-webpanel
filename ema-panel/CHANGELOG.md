@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.4
+- Desktop and tablet: fixed buttons that did not react to clicks. The closed settings window lay invisibly over the middle of the page and swallowed clicks there (system cards, edit and connect, keypad keys, function buttons).
+- "Edit" / "Done" above the lists has a larger click area.
+- System dialog: the saved AES key is shown when you edit a system. It is only loaded when the dialog opens and never logged. Standalone Docker shows it only when a password is set.
+- The app shows its correct version again (0.7.3 still said 0.7.2).
+
 ## 0.7.3
 - Arm (EIN) and disarm (AUS) send immediately again, like on the real keypad. Function buttons still ask first.
 - Faster: new default refresh interval 500 ms (was 1000), new choice 0.25 s in ⚙ Settings, and the page now refreshes at the same pace as the add-on (it was fixed at 1.5 s). After a key press the next reads come after 150 ms. Existing installs keep their saved interval; pick 0.5 s or 0.25 s in ⚙ Settings or in the add-on options.

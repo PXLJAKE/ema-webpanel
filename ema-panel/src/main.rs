@@ -656,6 +656,27 @@ struct IdReq {
     id: String,
 }
 
+/// The stored AES key of one system, for the edit dialog only. Without a password the standalone
+/// app is open to everyone who can reach it, so there the key stays on the server.
+async fn systems_key(State(sh): State<Arc<Shared>>, Json(req): Json<IdReq>) -> Response {
+    if !may_show_key(sh.settings.mode, sh.settings.has_password()) {
+        return reject(
+            StatusCode::FORBIDDEN,
+            "Zum Anzeigen des Schlüssels zuerst ein Passwort festlegen.",
+        );
+    }
+    match sh.systems.get(&req.id) {
+        Some(s) => no_store(Json(json!({ "ok": true, "key": s.key })).into_response()),
+        None => reject(StatusCode::NOT_FOUND, "Anlage nicht gefunden."),
+    }
+}
+
+/// Home Assistant signs the user in itself; standalone needs the app password
+/// (`require_login` has already checked the session by then).
+fn may_show_key(mode: Mode, has_password: bool) -> bool {
+    mode == Mode::HomeAssistant || has_password
+}
+
 async fn systems_delete(State(sh): State<Arc<Shared>>, Json(req): Json<IdReq>) -> Response {
     match sh.systems.delete(&req.id) {
         Ok(()) => {
@@ -1108,6 +1129,7 @@ async fn main() {
         .route("/api/key", post(key))
         .route("/api/connect", post(connect))
         .route("/api/systems", get(systems_list).post(systems_save))
+        .route("/api/systems/key", post(systems_key))
         .route("/api/systems/delete", post(systems_delete))
         .route("/api/systems/order", post(systems_order))
         .route("/api/disconnect", post(disconnect))

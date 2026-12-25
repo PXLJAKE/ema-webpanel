@@ -55,8 +55,8 @@ may press them.
 
 If the panel is set up with an AES key, enter it (hex, as in the original app) when you add or
 edit the system. Requests and answers are then encrypted the same way the original app does it;
-without a key everything stays plain text. The key is stored in `/data/systems.json` and never
-sent back to the browser.
+without a key everything stays plain text. The key is stored in `/data/systems.json`. Editing
+the system shows the saved key; clear the field to remove it.
 
 ## Troubleshooting
 
