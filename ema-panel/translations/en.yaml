@@ -17,13 +17,15 @@ configuration:
     name: Allow control
     description: >-
       Off = view only, no commands are sent (recommended to start with). On = keypad keys, arm,
-      disarm and the function buttons send real commands; arm, disarm and buttons ask first.
+      disarm and the function buttons send real commands; arm and disarm go out
+      immediately like on the real keypad, only the buttons ask first.
       You can also switch this in the app under ⚙ Settings. A change here takes effect when the
       add-on restarts.
   poll_interval_ms:
     name: Refresh interval (ms)
     description: >-
-      How often the state is read while connected. 1000 (once a second) works well. Also
+      How often the state is read while connected. 500 (twice a second) works
+      well, 250 is the minimum. Also
       adjustable in the app. A change here takes effect when the add-on restarts.
   mqtt_entities:
     name: Home Assistant entities (MQTT)

@@ -29,8 +29,8 @@ to fix it. Each device can also pick its own language in the app under ⚙.
 ## View only vs. control
 
 With control off, the keypad and buttons only show a hint. Nothing is ever sent.
-With it on, digits and navigation send immediately; **Arm**, **Disarm** and every function
-button ask for confirmation first. The add-on log lists every command that was sent.
+With it on, digits, navigation, **Arm** and **Disarm** send immediately like on the real keypad;
+every function button asks for confirmation first. The add-on log lists every command that was sent.
 
 ## Home Assistant entities (MQTT)
 

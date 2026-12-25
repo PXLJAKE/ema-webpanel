@@ -71,14 +71,14 @@ struct Data {
 }
 
 fn default_poll() -> u64 {
-    1000
+    500
 }
 
 impl Default for Data {
     fn default() -> Self {
         Data {
             control_enabled: false,
-            poll_interval_ms: 1000,
+            poll_interval_ms: 500,
             password_hash: None,
             secret: String::new(),
             ha_seen: None,

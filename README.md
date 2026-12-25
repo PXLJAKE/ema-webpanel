@@ -45,7 +45,7 @@ used only to describe compatibility; this project is not affiliated with them.
 - Live display of the panel: LCD text, status LEDs, function buttons and indicator LEDs
 - Virtual keypad (digits, ▲▼, Arm/Disarm, function keys, Revision) and the panel's function buttons
 - **View-only by default.** Sending commands is an explicit setting (*Allow control*), off by default
-- Arm/disarm and function buttons always ask for confirmation first
+- Function buttons always ask for confirmation first; arm/disarm go out immediately like on the real keypad
 - **Several systems.** Add, edit, sort and delete systems in the app (name, address, port, group, optional AES key, group for Home Assistant), including remote ones via a MyFRITZ/DynDNS name. One connection at a time
 - **Home Assistant entities over MQTT** (optional): the panel's LEDs, function button states and indicators as binary sensors for dashboards and automations (e.g. intrusion alerts), function buttons as HA buttons when control is allowed. A separate background session reads only the button/LED page, so it never blocks the keypad (verified on a real panel); optionally it can use a user group of its own as an extra safeguard
 - **AES key** support for panels that use one; plain text otherwise
@@ -113,7 +113,7 @@ local add-on.)
 | `panel_port` | `8016` | Port of the unit |
 | `user_group` | `1` | Group of the first system, the same number as in the original app |
 | `control_enabled` | `false` | `false` = view only. `true` = keys/buttons send real commands. Also switchable in the app |
-| `poll_interval_ms` | `1000` | How often the state is read. Also adjustable in the app |
+| `poll_interval_ms` | `500` | How often the state is read. Also adjustable in the app |
 | `mqtt_entities` | `false` | Publish LEDs, function buttons and indicators as Home Assistant entities (needs the Mosquitto broker add-on) |
 | `mqtt_buttons` | `false` | Also offer the function buttons as HA buttons; only works while control is allowed |
 | `language` | `auto` | `auto` follows Home Assistant (German or English, otherwise English), or fixed `en` / `de` |
@@ -129,7 +129,7 @@ The app detects Home Assistant by the Supervisor token. Environment variables fo
 
 - Reading state never sends a command. Commands exist only behind *Allow control* (`control_enabled`), off by default; switching it on in the app needs a confirmation and, if set, the password.
 - The backend accepts only a fixed whitelist of keys (no panic/duress keys exist in the UI or API).
-- Every command needs an explicit tap; arm/disarm and buttons need a second confirmation.
+- Every command needs an explicit tap; function buttons need a second confirmation.
 - Commands are never retried automatically, so a press can be lost but never doubled.
 - Every sent command is logged by the add-on.
 - In Home Assistant, access is through HA's own authentication (Ingress); the add-on exposes no port.

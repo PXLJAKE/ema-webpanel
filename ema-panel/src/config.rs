@@ -36,7 +36,7 @@ fn default_group() -> String {
     "1".into()
 }
 fn default_poll() -> u64 {
-    1000
+    500
 }
 fn default_language() -> String {
     "auto".into()
@@ -102,7 +102,7 @@ impl Options {
                 .unwrap_or(false),
             poll_interval_ms: env("POLL_INTERVAL_MS")
                 .and_then(|v| v.parse().ok())
-                .unwrap_or(1000),
+                .unwrap_or(500),
             mqtt_entities: env("MQTT_ENTITIES")
                 .map(|v| v == "true" || v == "1")
                 .unwrap_or(false),

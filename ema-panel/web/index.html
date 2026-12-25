@@ -285,7 +285,10 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .hintbox{grid-column:1/-1;margin-top:12px}
 
   /* Bedienteil: roomy, centered keypad device */
-  .panel{max-width:620px;margin-inline:auto;width:100%;gap:14px;padding-block:22px}
+  /* scale the keypad down with the window height so Revision never ends up below the fold
+     (the fixed rows take ~430px of height, the LCD and number pad grow with the width) */
+  .main.noscroll{overflow:auto}
+  .panel{max-width:clamp(380px,calc((100dvh - 440px) * 1.6),620px);margin-inline:auto;width:100%;height:auto;min-height:100%;gap:14px;padding-block:22px}
   .lcd{padding:18px 20px}
   .panelgrid{grid-template-columns:.9fr 1.1fr;gap:16px}
   .pill{font-size:13px;min-height:52px;padding:12px 14px}
@@ -294,6 +297,14 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .keyrow2,.fnrow{gap:10px}
   .keyrow2 .key,.fnrow .key{min-height:56px;font-size:17px}
   .key.rev{min-height:60px}
+  @media (max-height:780px){
+    .panel{gap:10px;padding-block:14px;max-width:clamp(380px,calc((100dvh - 360px) * 1.6),620px)}
+    .keyrow2 .key,.fnrow .key{min-height:46px}
+    .key.rev{min-height:48px}
+    .keypad,.keyrow2,.fnrow{gap:8px}
+    .keys{gap:8px}
+    .pill{min-height:44px;padding:9px 12px}
+  }
 
   .ind-row{gap:14px;margin-bottom:24px;max-width:780px}
   .btn-grid{grid-template-columns:repeat(3,1fr);gap:14px}
@@ -484,7 +495,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   <div class="grp">Anlage</div>
   <div class="setrow"><div class="name"><span id="roName">Steuern erlauben</span><small id="roLabel">Aus: nur Ansicht, es werden keine Befehle gesendet.</small></div><button class="toggle" id="ctlToggle" aria-pressed="false" aria-label="Steuern erlauben"></button></div>
   <div class="setrow"><div class="name">Abfrage-Intervall<small>Wie oft der Zustand gelesen wird, solange verbunden.</small></div>
-    <select id="pollSel" aria-label="Abfrage-Intervall"><option value="500">0,5 s</option><option value="1000">1 s</option><option value="2000">2 s</option><option value="5000">5 s</option></select></div>
+    <select id="pollSel" aria-label="Abfrage-Intervall"><option value="250">0,25 s</option><option value="500">0,5 s</option><option value="1000">1 s</option><option value="2000">2 s</option><option value="5000">5 s</option></select></div>
   <div id="secGroup" hidden>
     <div class="grp">Zugang</div>
     <div class="setrow"><div class="name"><span id="pwName">Passwort</span><small id="pwLabel">Kein Passwort: jeder, der die Seite erreicht, sieht die Anlage.</small></div><button class="btn-ghost" id="pwBtn">Festlegen</button></div>
@@ -581,7 +592,7 @@ const I18N_EN={
 'Lege zuerst eine Anlage an: Name, Adresse (IP oder MyFRITZ-/DynDNS-Name), Port und Gruppe.':'First add a system: name, address (IP or MyFRITZ/DynDNS name), port and group.',
 // settings
 'Anlage und Zugang werden auf dem Server gespeichert und gelten für alle Geräte.':'Panel and access settings are stored on the server and apply to all devices.','Anlage':'Panel','Steuern erlauben':'Allow control',
-'Aus: nur Ansicht, es werden keine Befehle gesendet.':'Off: view only, no commands are sent.','An: Tasten, EIN/AUS und Taster senden echte Befehle (EIN/AUS und Taster mit Rückfrage).':'On: keys, arm/disarm and buttons send real commands (arm/disarm and buttons ask first).',
+'Aus: nur Ansicht, es werden keine Befehle gesendet.':'Off: view only, no commands are sent.','An: Tasten, EIN/AUS und Taster senden echte Befehle (Taster mit Rückfrage).':'On: keys, arm/disarm and buttons send real commands (buttons ask first).',
 'Abfrage-Intervall':'Refresh interval','Wie oft der Zustand gelesen wird, solange verbunden.':'How often the state is read while connected.','0,5 s':'0.5 s',
 'Zugang':'Access','Kein Passwort: jeder, der die Seite erreicht, sieht die Anlage.':'No password: anyone who can reach the page sees the panel.','Gesetzt: zum Öffnen ist eine Anmeldung nötig.':'Set: signing in is required to open the page.','Festlegen':'Set','Ändern':'Change',
 'Passwort entfernen':'Remove password','Danach ist keine Anmeldung mehr nötig.':'After that, no sign-in is needed.','Entfernen':'Remove','Abmelden':'Sign out','Nur auf diesem Gerät.':'On this device only.',
@@ -589,7 +600,7 @@ const I18N_EN={
 'Ansicht (dieses Gerät)':'View (this device)','Sprache':'Language','Automatisch':'Automatic','Info erneut anzeigen':'Show intro again','Anzeigen':'Show',
 'Verbindung zur Anlage testen':'Test connection to the panel','Nur lesen – zeigt Status und Rohdaten.':'Read-only, shows the state and raw data.','Testen':'Test',
 'Teste Verbindung …':'Testing connection …','Anlage nicht konfiguriert':'No system configured','– lege unter „Anlagen“ eine Anlage an.':', add one under “Systems”.','✓ Verbunden':'✓ Connected','Fehlgeschlagen':'Failed','Fehler':'Error',
-'Steuern erlauben? Danach senden Tasten, EIN/AUS und Taster echte Befehle an die Anlage (EIN/AUS und Taster mit Rückfrage).':'Allow control? Keys, arm/disarm and buttons will then send real commands to the panel (arm/disarm and buttons ask first).',
+'Steuern erlauben? Danach senden Tasten, EIN/AUS und Taster echte Befehle an die Anlage (EIN/AUS sofort, Taster mit Rückfrage).':'Allow control? Keys, arm/disarm and buttons will then send real commands to the panel (arm/disarm immediately, buttons ask first).',
 'Steuern ist an':'Control is on','Nur-Lesen-Modus':'View-only mode',
 // messages from the add-on
 'Noch keine Anlage angelegt.':'No system set up yet.','Anlage nicht gefunden.':'System not found.','Noch keine Anlage angelegt. Lege zuerst eine an.':'No system set up yet. Add one first.',
@@ -652,7 +663,7 @@ function applyControl(on){
   else{robar.hidden=false;robar.textContent='👁 Nur-Lesen-Modus · es werden keine Befehle an die Anlage gesendet';}
   const tg=document.getElementById('ctlToggle'),rl=document.getElementById('roLabel');
   if(tg&&!ctlBusy)tg.setAttribute('aria-pressed',controlOn);
-  if(rl)rl.textContent=controlOn?'An: Tasten, EIN/AUS und Taster senden echte Befehle (EIN/AUS und Taster mit Rückfrage).':'Aus: nur Ansicht, es werden keine Befehle gesendet.';
+  if(rl)rl.textContent=controlOn?'An: Tasten, EIN/AUS und Taster senden echte Befehle (Taster mit Rückfrage).':'Aus: nur Ansicht, es werden keine Befehle gesendet.';
 }
 let ctlBusy=false;
 // POST a command — ONLY ever called from an explicit user tap, never from polling.
@@ -762,9 +773,9 @@ document.getElementById('view-panel').addEventListener('click',async e=>{
   const b=e.target.closest('[data-k]');if(!b)return;
   if(!controlOn){toast(READONLY_MSG);return;}
   const k=b.dataset.k;
-  // EIN/AUS need an explicit confirmation; digits, navigation, function keys and Revision send immediately (like a real keypad).
-  if(k==='EIN'){if(!(await showConfirm('Anlage scharf schalten?')))return;await sendKey({key:'EIN'},'EIN gesendet');return;}
-  if(k==='AUS'){if(!(await showConfirm('Anlage unscharf schalten?')))return;await sendKey({key:'AUS'},'AUS gesendet');return;}
+  // every keypad key (EIN/AUS included) sends immediately, like the real keypad; only the Taster ask first.
+  if(k==='EIN'){await sendKey({key:'EIN'},'EIN gesendet');return;}
+  if(k==='AUS'){await sendKey({key:'AUS'},'AUS gesendet');return;}
   await sendKey({key:k});
 });
 
@@ -1023,7 +1034,10 @@ async function pollOnce(){
   }catch(e){applyState({connected:false,error:String(e.message||e),__fetchError:true});}
   finally{polling=false;}
 }
-function startPolling(){pollOnce();setInterval(()=>{if(document.visibilityState!=='hidden')pollOnce();},1500);}
+// the page follows the add-on's own refresh interval (at least 250 ms), so a faster setting is visible right away
+let uiPollMs=500,pollTimer=null;
+function schedulePoll(){clearTimeout(pollTimer);pollTimer=setTimeout(async()=>{if(document.visibilityState!=='hidden')await pollOnce();schedulePoll();},uiPollMs);}
+function startPolling(){pollOnce();schedulePoll();document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')pollOnce();});}
 
 // ====================================================================
 //  Run mode, server-side settings, optional login (standalone Docker)
@@ -1054,6 +1068,7 @@ function applySettings(d){
   if(typeof d.authRequired==='boolean')authRequired=d.authRequired;
   if(typeof d.passwordSet==='boolean')passwordSet=d.passwordSet;
   if(typeof d.control==='boolean')applyControl(d.control);
+  if(d.pollIntervalMs){uiPollMs=Math.max(250,Math.min(d.pollIntervalMs,2000));}
   if(d.pollIntervalMs){const sel=document.getElementById('pollSel');const v=String(d.pollIntervalMs);if(![].some.call(sel.options,o=>o.value===v)){const o=document.createElement('option');o.value=v;o.textContent=(d.pollIntervalMs/1000).toLocaleString(LOCALE)+' s';sel.appendChild(o);}sel.value=v;}
   if(d.version)document.getElementById('verLine').textContent='Alarm Keypad '+d.version+' · '+(isHA()?'Home Assistant':'Docker');
   document.getElementById('secGroup').hidden=isHA();
@@ -1110,7 +1125,7 @@ document.getElementById('secbar').onclick=()=>{openSheet();document.getElementBy
 document.getElementById('ctlToggle').onclick=async(e)=>{
   if(ctlBusy)return;const tg=e.currentTarget;const want=!controlOn;let pw;
   if(want){
-    if(!(await showConfirm('Steuern erlauben? Danach senden Tasten, EIN/AUS und Taster echte Befehle an die Anlage (EIN/AUS und Taster mit Rückfrage).')))return;
+    if(!(await showConfirm('Steuern erlauben? Danach senden Tasten, EIN/AUS und Taster echte Befehle an die Anlage (EIN/AUS sofort, Taster mit Rückfrage).')))return;
     if(authRequired){pw=await openPw('confirm','Passwort bestätigen','Zum Einschalten der Steuerung bitte das Passwort eingeben.','Einschalten');if(!pw)return;}
   }
   ctlBusy=true;tg.setAttribute('aria-pressed',want);

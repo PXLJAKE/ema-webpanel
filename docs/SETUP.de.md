@@ -72,7 +72,7 @@ stattdessen `<crypt>…</crypt>`, auch das ist in Ordnung.
    | Port der Anlage | `8016` |
    | Benutzergruppe | wie in der Original-App, meist `1` |
    | Steuern erlauben | **aus** lassen |
-   | Abfrage-Intervall (ms) | `1000` |
+   | Abfrage-Intervall (ms) | `500` |
    | Entitäten in Home Assistant (MQTT) | erst einmal aus, siehe [Abschnitt 7](#7-sensoren-und-taster-in-home-assistant-mqtt) |
    | Taster in Home Assistant | aus |
    | Sprache | `auto` (folgt der Sprache von Home Assistant), oder fest `de` bzw. `en` |

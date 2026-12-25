@@ -296,7 +296,7 @@ async fn run_poller(shared: Arc<Shared>, mut rx: mpsc::UnboundedReceiver<Cmd>) {
 
         let wait = if fast > 0 {
             fast -= 1;
-            300
+            150
         } else {
             shared.settings.poll_ms()
         };
