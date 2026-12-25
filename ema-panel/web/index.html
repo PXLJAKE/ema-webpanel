@@ -78,8 +78,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 @media (max-width:480px){.brand .txt{display:none}}
 .discbtn[hidden]{display:none}
 .fld{text-align:left;margin:0 0 12px}.fld label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
-.fld input,.fld select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
-.fld input.mono{font-family:var(--font-mono)}
+.fld input,.fld select,.fld textarea{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.fld textarea{font-family:var(--font-mono);resize:none;word-break:break-all;display:block}
 .fld.two{display:flex;gap:10px}.fld.two>div{flex:1}
 .formerr{color:var(--alarm);font-size:13px;text-align:left;min-height:18px;margin:0 0 8px}
 .modal p.hint{font-size:12px;margin:0 0 10px}
@@ -454,7 +454,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
     <div class="fld"><label for="fHost">Adresse</label><input id="fHost" placeholder="192.168.178.99 oder name.myfritz.net" autocapitalize="off" autocomplete="off" spellcheck="false" inputmode="url"></div>
     <div class="fld two"><div><label for="fPort">Port</label><input id="fPort" inputmode="numeric" value="8016"></div><div><label for="fGroup">Gruppe</label><select id="fGroup"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
     <details class="adv" id="fAdv"><summary>Erweitert</summary>
-    <div class="fld"><label for="fKey">AES-Schlüssel</label><input id="fKey" class="mono" type="text" placeholder="leer = ohne" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+    <div class="fld"><label for="fKey">AES-Schlüssel</label><textarea id="fKey" rows="2" placeholder="leer = ohne" autocapitalize="off" autocomplete="off" spellcheck="false"></textarea></div>
     <div class="fld"><div><label for="fHaGroup">Gruppe für HA</label><select id="fHaGroup"><option value="">wie oben</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
     <p class="hint">Beides ist optional. AES-Schlüssel nur eintragen, wenn die Anlage einen hat (Hex, wie in der Original-App). „Gruppe für HA“ ist eine zusätzliche Absicherung: eine eigene Benutzergruppe für die Home-Assistant-Entitäten, die in der Anlage nur Taster und LEDs darf. Nötig ist sie nicht.</p>
     </details>
@@ -727,7 +727,7 @@ document.getElementById('editSysLink').onclick=(e)=>{editingSys=!editingSys;e.cu
 const sysBg=document.getElementById('sysBg');
 // the stored key is only fetched when the dialog opens; keyShown = it is in the field, so an emptied field means "remove"
 let keyShown=false;
-function keyField(){const v=document.getElementById('fKey').value.trim();if(v==='-')return '';return v||(keyShown?'':undefined);}
+function keyField(){const v=document.getElementById('fKey').value.replace(/\s+/g,'');if(v==='-')return '';return v||(keyShown?'':undefined);}
 async function loadKey(id){
   const fk=document.getElementById('fKey');
   try{const d=await postJSON('api/systems/key',{id});if(editId!==id||!sysBg.classList.contains('open')||fk.value)return;fk.value=d.key;keyShown=true;}catch(e){/* placeholder already says that a key is stored */}
