@@ -79,6 +79,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .discbtn[hidden]{display:none}
 .fld{text-align:left;margin:0 0 12px}.fld label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin:0 0 4px}
 .fld input,.fld select{width:100%;font:inherit;font-size:16px;color:var(--text);background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:10px 12px}
+.fld input.mono{font-family:var(--font-mono)}
 .fld.two{display:flex;gap:10px}.fld.two>div{flex:1}
 .formerr{color:var(--alarm);font-size:13px;text-align:left;min-height:18px;margin:0 0 8px}
 .modal p.hint{font-size:12px;margin:0 0 10px}
@@ -170,7 +171,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 .ind .nm{font-weight:700;font-size:12.5px;line-height:1.15}
 .ind .st{font-size:10px;color:var(--muted);font-weight:600;letter-spacing:.03em;text-transform:uppercase}
 .sechead{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
-.editlink{background:none;border:0;color:var(--accent);font-weight:600;font-size:13px;padding:4px}
+.editlink{background:none;border:0;color:var(--accent);font-weight:600;font-size:13px;padding:10px 12px;margin:-8px -8px -8px 0;border-radius:10px}
+.editlink:hover{background:var(--surface-2)}
 .btn-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .taster{position:relative;border:1px solid var(--border);border-radius:var(--r);background:linear-gradient(180deg,var(--surface),var(--surface-2));box-shadow:var(--shadow);padding:16px 14px;min-height:72px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;transition:transform .08s,box-shadow .08s,background .3s}
 .taster:active{transform:translateY(2px);box-shadow:none}
@@ -212,8 +214,9 @@ button{font-family:inherit;color:inherit;cursor:pointer}
 /* sheet + modals */
 .sheet-bg{position:fixed;inset:0;background:rgba(5,8,14,.5);z-index:40;display:none}
 .sheet-bg.open{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:20px 20px 0 0;border-top:1px solid var(--border);max-width:460px;margin:0 auto;transform:translateY(100%);transition:transform .25s;padding:8px max(18px,var(--sal)) calc(20px + var(--sab));max-height:82vh;overflow:auto}
-.sheet.open{transform:translateY(0)}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--surface);border-radius:20px 20px 0 0;border-top:1px solid var(--border);max-width:460px;margin:0 auto;transform:translateY(100%);visibility:hidden;transition:transform .25s,visibility .25s;padding:8px max(18px,var(--sal)) calc(20px + var(--sab));max-height:82vh;overflow:auto}
+/* closed = really gone: on desktop the sheet rests in the middle of the screen and would swallow clicks */
+.sheet.open{transform:translateY(0);visibility:visible}
 .grab{width:40px;height:4px;border-radius:2px;background:var(--border);margin:6px auto 14px}
 .sheet h3{font-family:var(--font-head);font-size:18px;margin:0 0 4px}
 .sheet .hint{color:var(--muted);font-size:13px;margin:0 0 16px}
@@ -310,7 +313,7 @@ button{font-family:inherit;color:inherit;cursor:pointer}
   .btn-grid{grid-template-columns:repeat(3,1fr);gap:14px}
   .led-grid{grid-template-columns:repeat(4,1fr);gap:16px}
 
-  .sheet{max-width:520px;border-radius:20px;left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%) scale(.96);transition:opacity .2s,transform .2s;opacity:0;max-height:86vh}
+  .sheet{max-width:520px;border-radius:20px;left:50%;right:auto;bottom:auto;top:50%;transform:translate(-50%,-50%) scale(.96);transition:opacity .2s,transform .2s,visibility .2s;opacity:0;max-height:86vh}
   .sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1}
   .grab{display:none}
 }
@@ -451,7 +454,8 @@ button{font-family:inherit;color:inherit;cursor:pointer}
     <div class="fld"><label for="fHost">Adresse</label><input id="fHost" placeholder="192.168.178.99 oder name.myfritz.net" autocapitalize="off" autocomplete="off" spellcheck="false" inputmode="url"></div>
     <div class="fld two"><div><label for="fPort">Port</label><input id="fPort" inputmode="numeric" value="8016"></div><div><label for="fGroup">Gruppe</label><select id="fGroup"><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
     <details class="adv" id="fAdv"><summary>Erweitert</summary>
-    <div class="fld two"><div><label for="fKey">AES-Schlüssel</label><input id="fKey" type="password" placeholder="leer = ohne" autocapitalize="off" autocomplete="off" spellcheck="false"></div><div><label for="fHaGroup">Gruppe für HA</label><select id="fHaGroup"><option value="">wie oben</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
+    <div class="fld"><label for="fKey">AES-Schlüssel</label><input id="fKey" class="mono" type="text" placeholder="leer = ohne" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+    <div class="fld"><div><label for="fHaGroup">Gruppe für HA</label><select id="fHaGroup"><option value="">wie oben</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div></div>
     <p class="hint">Beides ist optional. AES-Schlüssel nur eintragen, wenn die Anlage einen hat (Hex, wie in der Original-App). „Gruppe für HA“ ist eine zusätzliche Absicherung: eine eigene Benutzergruppe für die Home-Assistant-Entitäten, die in der Anlage nur Taster und LEDs darf. Nötig ist sie nicht.</p>
     </details>
     <p class="hint">Von außen: MyFRITZ-/DynDNS-Name und den am Router freigegebenen Port eintragen. Die Anlage selbst hat keinen Passwortschutz, gib den Port nur gezielt frei.</p>
@@ -721,7 +725,14 @@ if(window.Sortable){sysSortable=Sortable.create(sysList,{disabled:true,animation
 document.getElementById('editSysLink').onclick=(e)=>{editingSys=!editingSys;e.currentTarget.textContent=editingSys?'Fertig':'Bearbeiten';renderSystems();if(sysSortable)sysSortable.option('disabled',!editingSys);};
 // add / edit dialog
 const sysBg=document.getElementById('sysBg');
-function keyField(){const v=document.getElementById('fKey').value.trim();if(v==='-')return '';return v?v:undefined;}
+// the stored key is only fetched when the dialog opens; keyShown = it is in the field, so an emptied field means "remove"
+let keyShown=false;
+function keyField(){const v=document.getElementById('fKey').value.trim();if(v==='-')return '';return v||(keyShown?'':undefined);}
+async function loadKey(id){
+  const fk=document.getElementById('fKey');
+  try{const d=await postJSON('api/systems/key',{id});if(editId!==id||!sysBg.classList.contains('open')||fk.value)return;fk.value=d.key;keyShown=true;}catch(e){/* placeholder already says that a key is stored */}
+}
+function closeSysEditor(){sysBg.classList.remove('open');document.getElementById('fKey').value='';keyShown=false;}
 function openSysEditor(sy){
   editId=sy?sy.id:'';
   document.getElementById('sysTitle').textContent=sy?'Anlage bearbeiten':'Anlage hinzufügen';
@@ -731,21 +742,22 @@ function openSysEditor(sy){
   document.getElementById('fGroup').value=sy?sy.group:'1';
   document.getElementById('fHaGroup').value=sy&&sy.haGroup?sy.haGroup:'';
   document.getElementById('fAdv').open=!!(sy&&(sy.hasKey||sy.haGroup));
-  const fk=document.getElementById('fKey');fk.value='';
+  const fk=document.getElementById('fKey');fk.value='';keyShown=false;
   fk.placeholder=sy&&sy.hasKey?'gespeichert (leer = behalten, - = löschen)':'leer = ohne';
   document.getElementById('fErr').textContent='';
   sysBg.classList.add('open');
+  if(sy&&sy.hasKey)loadKey(sy.id);
   setTimeout(()=>{try{document.getElementById('fName').focus();}catch(e){}},50);
 }
 document.getElementById('addSysBtn').onclick=()=>openSysEditor(null);
-document.getElementById('sysCancel').onclick=()=>sysBg.classList.remove('open');
+document.getElementById('sysCancel').onclick=closeSysEditor;
 document.getElementById('sysSave').onclick=async()=>{
   const err=document.getElementById('fErr');err.textContent='';
   const portTxt=document.getElementById('fPort').value.trim();const port=portTxt?parseInt(portTxt,10):undefined;
   if(portTxt&&!(port>0&&port<65536)){err.textContent='Port: 1 bis 65535.';return;}
   try{
     const d=await postJSON('api/systems',{id:editId||undefined,name:document.getElementById('fName').value,host:document.getElementById('fHost').value,port:port,group:document.getElementById('fGroup').value,haGroup:document.getElementById('fHaGroup').value,key:keyField()});
-    sysBg.classList.remove('open');toast(editId?'Gespeichert':'Anlage hinzugefügt');
+    closeSysEditor();toast(editId?'Gespeichert':'Anlage hinzugefügt');
     if(!editId&&d.system&&systems.length===0)lastSys=d.system.id;
     await loadSystems();pollOnce();
   }catch(e){err.textContent=e.message||String(e);}

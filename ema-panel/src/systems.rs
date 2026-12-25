@@ -15,7 +15,7 @@ pub struct System {
     pub port: u16,
     pub group: String,
     /// Optional AES key of the panel as hex (32/48/64 digits). Empty = plain text.
-    /// Never sent to the browser (see `public`).
+    /// Not part of the general list (see `public`); only the edit dialog fetches it.
     #[serde(default, skip_serializing_if = "String::is_empty")]
     pub key: String,
     /// User group for the Home Assistant background session (buttons/LEDs only).
